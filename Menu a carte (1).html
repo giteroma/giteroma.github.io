@@ -1,0 +1,264 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Menu a carte</title>
+<style>
+:root{--red:#9B2F24;--red-deep:#6E1F17;--ink:#2A1714;--paper:#FBF7F3;--line:#E4D6CD;--muted:#7A625B}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-top:8px;padding-bottom:32px}
+img{max-width:100%;display:block}
+a{color:inherit}
+a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* placeholder generico */
+.ph{display:flex;align-items:center;justify-content:center;text-align:center;box-sizing:border-box;padding:10px;border:2px dashed rgba(42,23,20,.45);background:rgba(255,255,255,.35);font:.8rem/1.3 system-ui,sans-serif;letter-spacing:.04em;color:var(--ink)}
+
+/* HOME */
+.home{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#9B2F24 0%,#FFFFFF 100%);cursor:pointer;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
+.home .center{width:min(88vw,520px);aspect-ratio:1168/222}
+.home .center img,.home .center .ph{width:100%;height:100%;object-fit:contain}
+
+/* MENU */
+.topbar{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-top:12px}
+.back{display:inline-block;color:var(--red);text-decoration:none;padding:10px 0;font:.95rem system-ui,sans-serif}
+.joker-wrap{display:flex;flex-direction:column;align-items:center;gap:10px;width:76px;flex:0 0 auto;text-decoration:none}
+.joker{width:76px;aspect-ratio:1/1}
+.joker img,.joker .ph{width:100%;height:100%;object-fit:contain}
+.mini{width:76px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:28px 18px;margin-top:28px;padding-right:8px}
+.deck-link{text-decoration:none;display:block}
+.deck{position:relative;aspect-ratio:5/7}
+.layer{position:absolute;inset:0;border-radius:12px;border:1px solid rgba(42,23,20,.18)}
+.layer.l1{background:var(--red-deep);transform:translate(7px,6px) rotate(3deg)}
+.layer.l2{background:var(--red);transform:translate(3px,3px) rotate(1.5deg)}
+.face{position:absolute;inset:0;border-radius:12px;background:#fff;border:1px solid var(--line);box-shadow:0 2px 6px rgba(0,0,0,.12)}
+.art{position:absolute;inset:10px}
+.art img{width:100%;height:100%;object-fit:cover;border-radius:6px}
+.art .ph{width:100%;height:100%}
+.cap{margin-top:14px;text-align:center;font:1rem system-ui,sans-serif;color:var(--ink)}
+
+/* SEZIONE */
+h2{font-weight:normal;font-size:1.6rem;line-height:1.2;margin:14px 0 4px;text-wrap:balance}
+.banner{width:100%;aspect-ratio:1168/222;height:auto;object-fit:cover}
+.banner.ph{width:100%}
+.list{list-style:none;margin:12px 0 0;padding:0}
+.list li{border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list a{display:flex;gap:14px;align-items:baseline;padding:16px 0;text-decoration:none;font-size:1.1rem;min-width:0}
+.list .n{color:var(--red);min-width:2ch;font-variant-numeric:tabular-nums}
+
+/* TESTO */
+.body p{margin:0 0 1em;max-width:65ch}
+.todo{color:var(--muted);font-style:italic}
+.ext{display:inline-block;margin-top:12px;padding:12px 0;color:var(--red);font:1rem system-ui,sans-serif;text-decoration:none;border-bottom:1px solid var(--red)}
+</style>
+
+<main id="v-home" class="view">
+  <div class="home" role="button" tabindex="0" id="home">
+    <div class="center" id="home-img"></div>
+  </div>
+</main>
+
+<section id="v-menu" class="view" hidden>
+  <div class="topbar">
+    <a class="back" href="#">← Home</a>
+    <a class="joker-wrap" href="#jolly">
+      <div class="joker" id="joker"></div>
+      <div class="deck mini">
+        <div class="layer l1"></div>
+        <div class="face"></div>
+      </div>
+    </a>
+  </div>
+  <div class="grid" id="grid"></div>
+</section>
+
+<section id="v-section" class="view" hidden>
+  <div id="section-content"></div>
+</section>
+
+<section id="v-article" class="view" hidden>
+  <div id="article-content"></div>
+</section>
+
+<script>
+/* =========================================================
+   CONFIG — qui vanno inseriti tutti i riferimenti.
+   - home.image               : immagine centrale della home (1168x222)
+   - menu.joker               : jolly (PNG senza sfondo), in alto a destra nel menu
+   - sections[i].cardImage    : immagine frontale della carta i (4 carte)
+   - sections[i].banner       : banner orizzontale (1168x222) della sezione i
+   - joker.banner             : banner orizzontale della sezione Jolly
+   - items[j].title           : titolo della voce j
+   - items[j].text            : testo della pagina (\n per andare a capo)
+   - items[j].url             : link esterno della pagina
+   - linkLabel                : etichetta del link esterno
+   ========================================================= */
+const CONFIG = {
+  home: { image: "" },
+  menu: { joker: "" },
+  linkLabel: "Approfondisci",
+  sections: [
+    {
+      name: "Sezione 1", cardImage: "", banner: "img/orizz_1.png",
+      items: [
+        { title: "Titolo 1", text: "", url: "" },
+        { title: "Titolo 2", text: "", url: "" },
+        { title: "Titolo 3", text: "", url: "" },
+        { title: "Titolo 4", text: "", url: "" },
+        { title: "Titolo 5", text: "", url: "" },
+        { title: "Titolo 6", text: "", url: "" },
+        { title: "Titolo 7", text: "", url: "" },
+        { title: "Titolo 8", text: "", url: "" },
+        { title: "Titolo 9", text: "", url: "" },
+        { title: "Titolo 10", text: "", url: "" }
+      ]
+    },
+    {
+      name: "Sezione 2", cardImage: "", banner: "img/orizz_2.png",
+      items: [
+        { title: "Titolo 1", text: "", url: "" },
+        { title: "Titolo 2", text: "", url: "" },
+        { title: "Titolo 3", text: "", url: "" },
+        { title: "Titolo 4", text: "", url: "" },
+        { title: "Titolo 5", text: "", url: "" },
+        { title: "Titolo 6", text: "", url: "" },
+        { title: "Titolo 7", text: "", url: "" },
+        { title: "Titolo 8", text: "", url: "" },
+        { title: "Titolo 9", text: "", url: "" },
+        { title: "Titolo 10", text: "", url: "" }
+      ]
+    },
+    {
+      name: "Sezione 3", cardImage: "", banner: "img/orizz_3.png",
+      items: [
+        { title: "Titolo 1", text: "", url: "" },
+        { title: "Titolo 2", text: "", url: "" },
+        { title: "Titolo 3", text: "", url: "" },
+        { title: "Titolo 4", text: "", url: "" },
+        { title: "Titolo 5", text: "", url: "" },
+        { title: "Titolo 6", text: "", url: "" },
+        { title: "Titolo 7", text: "", url: "" },
+        { title: "Titolo 8", text: "", url: "" },
+        { title: "Titolo 9", text: "", url: "" },
+        { title: "Titolo 10", text: "", url: "" }
+      ]
+    },
+    {
+      name: "Sezione 4", cardImage: "", banner: "img/orizz_4.png",
+      items: [
+        { title: "Titolo 1", text: "", url: "" },
+        { title: "Titolo 2", text: "", url: "" },
+        { title: "Titolo 3", text: "", url: "" },
+        { title: "Titolo 4", text: "", url: "" },
+        { title: "Titolo 5", text: "", url: "" },
+        { title: "Titolo 6", text: "", url: "" },
+        { title: "Titolo 7", text: "", url: "" },
+        { title: "Titolo 8", text: "", url: "" },
+        { title: "Titolo 9", text: "", url: "" },
+        { title: "Titolo 10", text: "", url: "" }
+      ]
+    }
+  ],
+  joker: {
+    name: "Jolly", banner: "img/orizz_5.png",
+    items: [
+      { title: "Titolo 1", text: "", url: "" },
+      { title: "Titolo 2", text: "", url: "" }
+    ]
+  }
+};
+
+/* ---------- utilità ---------- */
+const $ = sel => document.querySelector(sel);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+// Immagine reale se il riferimento è compilato, altrimenti placeholder
+function media(src, label, cls = "") {
+  if (src) return `<img class="${cls}" src="${esc(src)}" alt="${esc(label)}">`;
+  return `<div class="ph ${cls}" role="img" aria-label="${esc(label)}">${esc(label)}</div>`;
+}
+
+// Sezioni indicizzate per chiave: "s0".."s3" e "jolly"
+function section(key) {
+  if (key === "jolly") return CONFIG.joker;
+  const m = key.match(/^s(\d+)$/);
+  return m ? CONFIG.sections[+m[1]] : undefined;
+}
+
+/* ---------- render ---------- */
+function renderHome() {
+  $("#home-img").innerHTML = media(CONFIG.home.image, "Immagine home");
+}
+
+function renderMenu() {
+  $("#joker").innerHTML = media(CONFIG.menu.joker, "Jolly");
+  $("#grid").innerHTML = CONFIG.sections.map((s, i) => `
+    <a class="deck-link" href="#s${i}">
+      <div class="deck">
+        <div class="layer l1"></div>
+        <div class="layer l2"></div>
+        <div class="face"><div class="art">${media(s.cardImage, "Carta " + (i + 1))}</div></div>
+      </div>
+      <div class="cap">${esc(s.name)}</div>
+    </a>`).join("");
+}
+
+function renderSection(key) {
+  const s = section(key);
+  $("#section-content").innerHTML = `
+    <a class="back" href="#menu">← Menu</a>
+    ${media(s.banner, "Banner " + s.name, "banner")}
+    <h2>${esc(s.name)}</h2>
+    <ol class="list">
+      ${s.items.map((it, j) => `<li><a href="#${key}-${j}"><span class="n">${j + 1}</span><span>${esc(it.title)}</span></a></li>`).join("")}
+    </ol>`;
+}
+
+function renderArticle(key, j) {
+  const s = section(key);
+  const it = s.items[j];
+  const paras = it.text
+    ? it.text.split("\n").map(p => `<p>${esc(p)}</p>`).join("")
+    : `<p class="todo">Testo da inserire</p>`;
+  const link = it.url
+    ? `<a class="ext" href="${esc(it.url)}" target="_blank" rel="noopener">${esc(CONFIG.linkLabel)} →</a>`
+    : `<p class="todo">Link da inserire</p>`;
+  $("#article-content").innerHTML = `
+    <a class="back" href="#${key}">← ${esc(s.name)}</a>
+    <h2>${esc(it.title)}</h2>
+    <div class="body">${paras}${link}</div>`;
+}
+
+/* ---------- routing (hash) ---------- */
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  let v = "home", key, j = null;
+  const m = h.match(/^(s\d+|jolly)(?:-(\d+))?$/);
+  if (h === "menu") v = "menu";
+  else if (m) {
+    key = m[1];
+    if (section(key)) {
+      if (m[2] !== undefined && section(key).items[+m[2]]) { j = +m[2]; v = "article"; }
+      else v = "section";
+    }
+  }
+
+  document.querySelectorAll(".view").forEach(el => { el.hidden = el.id !== "v-" + v; });
+
+  if (v === "home") renderHome();
+  if (v === "menu") renderMenu();
+  if (v === "section") renderSection(key);
+  if (v === "article") renderArticle(key, j);
+  window.scrollTo(0, 0);
+}
+
+// Home: un tocco ovunque porta al menu
+const home = $("#home");
+home.addEventListener("click", () => { location.hash = "menu"; });
+home.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") location.hash = "menu"; });
+
+window.addEventListener("hashchange", route);
+route();
+</script>
+
+</body></html>
