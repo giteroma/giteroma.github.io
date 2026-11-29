@@ -14,7 +14,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* HOME */
 .home{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#9B2F24 0%,#FFFFFF 100%);cursor:pointer;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
-.home .center{width:min(88vw,520px);aspect-ratio:1168/222}
+.home .center{width:min(88vw,520px);aspect-ratio:1168/321}
 .home .center img,.home .center .ph{width:100%;height:100%;object-fit:contain}
 
 /* MENU */
@@ -38,7 +38,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* SEZIONE */
 h2{font-weight:normal;font-size:1.6rem;line-height:1.2;margin:14px 0 4px;text-wrap:balance}
-.banner{width:100%;aspect-ratio:1168/222;height:auto;object-fit:cover}
+.banner{width:100%;aspect-ratio:1168/321;height:auto;object-fit:cover}
 .banner.ph{width:100%}
 .list{list-style:none;margin:12px 0 0;padding:0}
 .list li{border-top:1px solid var(--line)}
@@ -83,10 +83,10 @@ h2{font-weight:normal;font-size:1.6rem;line-height:1.2;margin:14px 0 4px;text-wr
 <script>
 /* =========================================================
    CONFIG — qui vanno inseriti tutti i riferimenti.
-   - home.image               : immagine centrale della home (1168x222)
+   - home.image               : immagine centrale della home (1168x321)
    - menu.joker               : jolly (PNG senza sfondo), in alto a destra nel menu
    - sections[i].cardImage    : immagine frontale della carta i (4 carte)
-   - sections[i].banner       : banner orizzontale (1168x222) della sezione i
+   - sections[i].banner       : banner orizzontale (1168x321) della sezione i
    - joker.banner             : banner orizzontale della sezione Jolly
    - items[j].title           : titolo della voce j
    - items[j].text            : testo della pagina (\n per andare a capo)
@@ -99,7 +99,7 @@ const CONFIG = {
   linkLabel: "Approfondisci",
   sections: [
     {
-      name: "Sezione 1", cardImage: "", banner: "img/orizz_1.png",
+      name: "Sezione 1", cardImage: "", banner: "orizz_1.png",
       items: [
         { title: "Titolo 1", text: "", url: "" },
         { title: "Titolo 2", text: "", url: "" },
@@ -114,7 +114,7 @@ const CONFIG = {
       ]
     },
     {
-      name: "Sezione 2", cardImage: "", banner: "img/orizz_2.png",
+      name: "Sezione 2", cardImage: "", banner: "orizz_2.png",
       items: [
         { title: "Titolo 1", text: "", url: "" },
         { title: "Titolo 2", text: "", url: "" },
@@ -129,7 +129,7 @@ const CONFIG = {
       ]
     },
     {
-      name: "Sezione 3", cardImage: "", banner: "img/orizz_3.png",
+      name: "Sezione 3", cardImage: "", banner: "orizz_3.png",
       items: [
         { title: "Titolo 1", text: "", url: "" },
         { title: "Titolo 2", text: "", url: "" },
@@ -144,7 +144,7 @@ const CONFIG = {
       ]
     },
     {
-      name: "Sezione 4", cardImage: "", banner: "img/orizz_4.png",
+      name: "Sezione 4", cardImage: "", banner: "orizz_4.png",
       items: [
         { title: "Titolo 1", text: "", url: "" },
         { title: "Titolo 2", text: "", url: "" },
@@ -160,7 +160,7 @@ const CONFIG = {
     }
   ],
   joker: {
-    name: "Jolly", banner: "img/orizz_5.png",
+    name: "Jolly", banner: "orizz_5.png",
     items: [
       { title: "Titolo 1", text: "", url: "" },
       { title: "Titolo 2", text: "", url: "" }
