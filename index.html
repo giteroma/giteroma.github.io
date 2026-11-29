@@ -14,7 +14,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* HOME */
 .home{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#9B2F24 0%,#FFFFFF 100%);cursor:pointer;padding:max(16px,env(safe-area-inset-top,0px)) 16px max(16px,env(safe-area-inset-bottom,0px))}
-.home .center{width:min(88vw,520px);aspect-ratio:1168/321}
+.home .center{width:min(88vw,520px);aspect-ratio:1168/317}
 .home .center img,.home .center .ph{width:100%;height:100%;object-fit:contain}
 
 /* MENU */
@@ -38,7 +38,7 @@ a:focus-visible{outline:2px solid var(--red);outline-offset:3px}
 
 /* SEZIONE */
 h2{font-weight:normal;font-size:1.6rem;line-height:1.2;margin:14px 0 4px;text-wrap:balance}
-.banner{width:100%;aspect-ratio:1168/321;height:auto;object-fit:cover}
+.banner{width:100%;aspect-ratio:1168/317;height:auto;object-fit:contain;display:block}
 .banner.ph{width:100%}
 .list{list-style:none;margin:12px 0 0;padding:0}
 .list li{border-top:1px solid var(--line)}
@@ -64,8 +64,7 @@ h2{font-weight:normal;font-size:1.6rem;line-height:1.2;margin:14px 0 4px;text-wr
     <a class="joker-wrap" href="#jolly">
       <div class="deck mini">
         <div class="layer l1"></div>
-        <div class="joker" id="joker"></div>
-        <div class="face"></div>
+        <div class="face"><div class="art" id="joker"></div></div>
       </div>
     </a>
   </div>
@@ -83,10 +82,10 @@ h2{font-weight:normal;font-size:1.6rem;line-height:1.2;margin:14px 0 4px;text-wr
 <script>
 /* =========================================================
    CONFIG — qui vanno inseriti tutti i riferimenti.
-   - home.image               : immagine centrale della home (1168x321)
+   - home.image               : immagine centrale della home (1168x317)
    - menu.joker               : jolly (PNG senza sfondo), in alto a destra nel menu
    - sections[i].cardImage    : immagine frontale della carta i (4 carte)
-   - sections[i].banner       : banner orizzontale (1168x321) della sezione i
+   - sections[i].banner       : banner orizzontale (1168x317) della sezione i
    - joker.banner             : banner orizzontale della sezione Jolly
    - items[j].title           : titolo della voce j
    - items[j].text            : testo della pagina (\n per andare a capo)
@@ -94,7 +93,7 @@ h2{font-weight:normal;font-size:1.6rem;line-height:1.2;margin:14px 0 4px;text-wr
    - linkLabel                : etichetta del link esterno
    ========================================================= */
 const CONFIG = {
-  home: { image: "orizzo_0.png" },
+  home: { image: "orizz_0.png" },
   menu: { joker: "" },
   linkLabel: "Approfondisci",
   sections: [
